@@ -1,0 +1,146 @@
+---
+import { contenidos, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+  numero: string;
+}
+
+const { idioma, numero } = Astro.props;
+const { experiencia } = contenidos[idioma];
+const { otra } = experiencia;
+---
+
+<section id="experiencia" class="seccion">
+  <div class="envoltura">
+    <h2 class="capitulo" data-aparece><span>{numero}</span> {experiencia.capitulo}</h2>
+
+    {
+      experiencia.puestos.map((puesto) => (
+        <article class="fila puesto" data-aparece>
+          <p class="fechas">{puesto.fechas}</p>
+          <div>
+            <h3>{puesto.puesto}</h3>
+            <p class="empresa">{puesto.empresa}</p>
+            <ul class="tareas">
+              {puesto.tareas.map((tarea) => (
+                <li>{tarea}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+
+    <aside class="fila otra" data-aparece>
+      <p class="otra-titulo epigrafe">{experiencia.otraTitulo}</p>
+      <div>
+        <p class="otra-cabeza">
+          <span class="otra-puesto">{otra.puesto}</span>
+          <span class="otra-empresa">{otra.empresa}</span>
+          <span class="otra-fechas">{otra.fechas}</span>
+        </p>
+        {otra.tareas.map((tarea) => <p class="otra-texto">{tarea}</p>)}
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .puesto + .puesto {
+    margin-top: 72px;
+  }
+
+  h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .empresa {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--granate);
+  }
+
+  .tareas {
+    list-style: none;
+    margin-top: 32px;
+    max-width: 640px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .tareas li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--linea);
+    font-size: 18px;
+  }
+
+  .tareas li::before {
+    content: '\2014';
+    color: var(--granate);
+  }
+
+  .otra {
+    margin-top: 96px;
+    padding-top: 28px;
+    border-top: 1px dashed var(--linea);
+  }
+
+  .otra-titulo {
+    padding-top: 0.3em;
+  }
+
+  .otra-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+  }
+
+  .otra-puesto {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .otra-empresa {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--tenue);
+  }
+
+  .otra-fechas {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--granate);
+  }
+
+  .otra-texto {
+    margin-top: 6px;
+    max-width: 640px;
+    color: var(--tenue);
+    font-size: 15px;
+  }
+
+  @media (max-width: 860px) {
+    .tareas li {
+      font-size: 16px;
+    }
+
+    .otra {
+      margin-top: 72px;
+    }
+  }
+</style>

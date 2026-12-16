@@ -1,0 +1,374 @@
+:root {
+  --crema: #f5efe4;
+  --papel: #ece2d1;
+  --tinta: #251b18;
+  --tenue: #6f625b;
+  --linea: #d8cbb7;
+  --granate: #7a1c2c;
+  --rosa: #f1c7cd;
+
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --pluma: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --ancho: 1240px;
+  --margen: 16px;
+
+  --serif-titular: 'opsz' 144, 'SOFT' 60, 'WONK' 0;
+  --serif-cursiva: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--crema);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+em {
+  font-style: italic;
+}
+
+::selection {
+  background: var(--granate);
+  color: var(--crema);
+}
+
+:focus-visible {
+  outline: 2px solid var(--granate);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.envoltura {
+  width: min(var(--ancho), 100% - 2 * var(--margen));
+  margin-inline: auto;
+}
+
+.saltar-al-contenido {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 70;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--granate);
+  color: var(--crema);
+  font-size: 14px;
+  transform: translateY(-160%);
+  transition: transform 0.4s var(--suave);
+}
+
+.saltar-al-contenido:focus-visible {
+  transform: none;
+  outline-color: var(--tinta);
+}
+
+#contenido:focus {
+  outline: none;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.monograma {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-style: italic;
+  font-variation-settings: var(--serif-cursiva);
+  letter-spacing: -0.02em;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--crema);
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background 0.5s var(--suave);
+}
+
+.boton:hover {
+  background: var(--granate);
+}
+
+.boton i {
+  font-style: normal;
+  transition: transform 0.5s var(--suave);
+}
+
+.epigrafe {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+[data-oscuro] .epigrafe {
+  color: inherit;
+  opacity: 0.7;
+}
+
+[data-oscuro] .capitulo {
+  opacity: 0.85;
+}
+
+[data-oscuro] .capitulo span {
+  color: var(--crema);
+}
+
+.capitulo {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.capitulo span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variation-settings: var(--serif-cursiva);
+  color: var(--granate);
+}
+
+.seccion {
+  padding: 16vh 0;
+  border-top: 1px solid var(--linea);
+}
+
+.seccion .capitulo {
+  margin-bottom: 72px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 8vw;
+}
+
+.fechas {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--granate);
+  padding-top: 0.6em;
+}
+
+@media (max-width: 860px) {
+  .seccion {
+    padding: 12vh 0;
+  }
+
+  .seccion .capitulo {
+    margin-bottom: 48px;
+  }
+
+  .fila {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .fechas {
+    padding-top: 0;
+  }
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.etiquetas li {
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.linea {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.14em;
+}
+
+.linea > span {
+  display: inline-block;
+}
+
+.rastro {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.velo {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  z-index: 2;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  pointer-events: none;
+}
+
+.letra {
+  display: inline-block;
+}
+
+[data-pluma] {
+  position: relative;
+}
+
+.pluma {
+  position: absolute;
+  left: -3%;
+  bottom: -8px;
+  width: 106%;
+  height: 8px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pluma path {
+  fill: none;
+  stroke: var(--granate);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.75s var(--pluma);
+}
+
+[data-pluma]:hover .pluma path,
+[data-pluma]:focus-visible .pluma path {
+  stroke-dashoffset: 0;
+}
+
+[data-oscuro] .pluma path,
+.sobre-oscuro .pluma path {
+  stroke: var(--rosa);
+}
+
+[data-magnetico] {
+  will-change: transform;
+}
+
+.retardo-1 {
+  --retardo: 0.12s;
+}
+
+.retardo-2 {
+  --retardo: 0.24s;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-aparece] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 1.2s var(--suave) var(--retardo, 0s),
+      transform 1.2s var(--suave) var(--retardo, 0s);
+  }
+
+  [data-aparece].visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-linea] > span {
+    transform: translateY(110%) rotate(4deg);
+    transform-origin: left bottom;
+    transition: transform 1.6s var(--suave) var(--retardo, 0s);
+  }
+
+  [data-linea].visible > span {
+    transform: none;
+  }
+
+  [data-entinta] .palabra {
+    opacity: 0.16;
+    transition: opacity 0.6s var(--suave);
+  }
+
+  [data-entinta='claro'] .palabra {
+    opacity: 0.3;
+  }
+
+  [data-entinta] .palabra.on {
+    opacity: 1;
+  }
+}
+
+.grano {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  background-image: url('/grano.svg');
+}

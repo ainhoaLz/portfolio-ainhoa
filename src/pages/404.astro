@@ -1,0 +1,121 @@
+---
+import Base from '@/layouts/Base.astro';
+import Cursor from '@/componentes/Cursor.astro';
+import { contenidos, datos, rutas } from '@/contenido';
+
+const espanol = contenidos.es;
+const ingles = contenidos.en;
+---
+
+<Base idioma="es" titulo={espanol.noEncontrada.titulo} indexable={false}>
+  <header class="cabecera envoltura">
+    <a href={rutas.es} class="monograma" data-cursor={espanol.cursor.ir}>{datos.monograma}</a>
+  </header>
+
+  <main id="contenido" tabindex="-1" class="no-encontrada envoltura">
+    <p class="codigo" aria-hidden="true" data-aparece>404</p>
+    <div class="mensaje">
+      <h1 class="frase">
+        <span class="linea" data-linea><span>{espanol.noEncontrada.fraseLinea1}</span></span>
+        <span class="linea retardo-1" data-linea><span><em>{espanol.noEncontrada.fraseLinea2}</em></span></span>
+      </h1>
+      <p class="explicacion retardo-1" data-aparece>{espanol.noEncontrada.texto}</p>
+      <div class="acciones retardo-2" data-aparece>
+        <a href={rutas.es} class="boton" data-cursor={espanol.cursor.ir} data-magnetico>
+          {espanol.noEncontrada.volver} <i aria-hidden="true">&rarr;</i>
+        </a>
+      </div>
+      <p class="en-ingles retardo-2" lang="en" data-aparece>
+        {`${ingles.noEncontrada.fraseLinea1} ${ingles.noEncontrada.fraseLinea2}`}
+        <a href={rutas.en} data-cursor={ingles.cursor.ir} data-pluma>{ingles.noEncontrada.volver}</a>
+      </p>
+    </div>
+  </main>
+
+  <Cursor />
+</Base>
+
+<script>
+  import '@/scripts/inicio';
+</script>
+
+<style>
+  .cabecera {
+    padding: 22px 0;
+  }
+
+  .no-encontrada {
+    min-height: calc(100vh - 80px);
+    min-height: calc(100svh - 80px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6vw;
+    padding-bottom: 80px;
+  }
+
+  .codigo {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(7rem, 24vw, 22rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--granate);
+  }
+
+  .frase {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 5.4vw, 5.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .frase em {
+    color: var(--granate);
+    font-variation-settings: var(--serif-cursiva);
+  }
+
+  .explicacion {
+    margin-top: 28px;
+    max-width: 40ch;
+    color: var(--tenue);
+    font-size: 18px;
+  }
+
+  .acciones {
+    margin-top: 36px;
+  }
+
+  .boton:hover i {
+    transform: translateX(3px);
+  }
+
+  .en-ingles {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--linea);
+    max-width: 48ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--tenue);
+  }
+
+  .en-ingles a {
+    margin-left: 6px;
+    color: var(--granate);
+  }
+
+  @media (max-width: 860px) {
+    .no-encontrada {
+      grid-template-columns: 1fr;
+      align-content: center;
+      gap: 24px;
+    }
+  }
+</style>

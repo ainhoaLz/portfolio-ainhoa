@@ -1,0 +1,98 @@
+---
+import { contenidos, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+  numero: string;
+}
+
+const { idioma, numero } = Astro.props;
+const { habilidades } = contenidos[idioma];
+const esColumnaDerecha = (posicion: number) => posicion % 2 === 1;
+---
+
+<section id="habilidades" class="seccion">
+  <div class="envoltura">
+    <h2 class="capitulo" data-aparece><span>{numero}</span> {habilidades.capitulo}</h2>
+    <div class="grupos">
+      {
+        habilidades.grupos.map((grupo, posicion) => (
+          <div class:list={['grupo', { 'retardo-1': esColumnaDerecha(posicion) }]} data-aparece>
+            <h3>
+              <span class="indice" aria-hidden="true">
+                {String(posicion + 1).padStart(2, '0')}
+              </span>
+              {grupo.nombre}
+            </h3>
+            <ul class="etiquetas">
+              {grupo.elementos.map((elemento) => (
+                <li>{elemento}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grupos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--linea);
+  }
+
+  .grupo {
+    padding: 40px 40px 44px 0;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .grupo:nth-child(even) {
+    padding-left: 40px;
+    border-left: 1px solid var(--linea);
+  }
+
+  h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 24px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(26px, 2.6vw, 34px);
+    letter-spacing: -0.02em;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--granate);
+  }
+
+  .indice {
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--tenue);
+  }
+
+  .etiquetas {
+    gap: 10px;
+  }
+
+  .etiquetas li {
+    padding: 8px 16px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 860px) {
+    .grupos {
+      grid-template-columns: 1fr;
+    }
+
+    .grupo,
+    .grupo:nth-child(even) {
+      padding: 32px 0;
+      border-left: 0;
+    }
+  }
+</style>

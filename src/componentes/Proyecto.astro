@@ -1,0 +1,378 @@
+---
+import { Image } from 'astro:assets';
+import Diagrama from '@/componentes/Diagrama.astro';
+import { contenidos, datos, type Idioma } from '@/contenido';
+import cargasEs from '@/imagenes/capturas/cargas-es.png';
+import cargasEn from '@/imagenes/capturas/cargas-en.png';
+import planificacionEs from '@/imagenes/capturas/planificacion-es.png';
+import planificacionEn from '@/imagenes/capturas/planificacion-en.png';
+
+interface Props {
+  idioma: Idioma;
+  numero: string;
+}
+
+const { idioma, numero } = Astro.props;
+const { proyecto, cursor } = contenidos[idioma];
+const { ficha } = proyecto;
+const numerosRomanos = ['i.', 'ii.', 'iii.', 'iv.', 'v.'];
+const imagenesDeCapturas = idioma === 'es' ? [cargasEs, planificacionEs] : [cargasEn, planificacionEn];
+const capturas = proyecto.capturas.flatMap((captura, posicion) => {
+  const imagen = imagenesDeCapturas[posicion];
+  return imagen ? [{ ...captura, imagen, numeroDeFigura: posicion + 2 }] : [];
+});
+---
+
+<section id="proyecto" class="proyecto">
+  <header class="proyecto-cabecera" data-oscuro>
+    <div class="envoltura">
+      <p class="capitulo" data-aparece><span>{numero}</span> {proyecto.capitulo}</p>
+      <h2 class="titulo-proyecto">
+        <span class="linea" data-linea><span>{proyecto.tituloLinea1}</span></span>
+        <span class="linea retardo-1" data-linea><span><em>{proyecto.tituloLinea2}</em></span></span>
+      </h2>
+      <p class="entradilla" data-aparece data-entinta="claro">{proyecto.entradilla}</p>
+    </div>
+  </header>
+
+  <div class="proyecto-cuerpo envoltura">
+    <aside class="ficha" data-aparece>
+      <dl>
+        <div>
+          <dt class="epigrafe">{ficha.nota}</dt>
+          <dd class="nota" data-escribe>
+            <span class="solo-lectores">{`${ficha.notaValor} ${ficha.notaSobre}`}</span>
+            <svg viewBox="0 0 170 100" aria-hidden="true">
+              <text class="nota-trazo" x="2" y="88">{ficha.notaValor}</text>
+            </svg>
+            <small aria-hidden="true">{ficha.notaSobre}</small>
+          </dd>
+        </div>
+        <div>
+          <dt class="epigrafe">{ficha.contexto}</dt>
+          <dd>
+            {
+              ficha.contextoTexto.map((linea, posicion) => (
+                <>
+                  {posicion > 0 && <br />}
+                  {linea}
+                </>
+              ))
+            }
+          </dd>
+        </div>
+        <div>
+          <dt class="epigrafe">{ficha.anio}</dt>
+          <dd>{datos.anioProyecto}</dd>
+        </div>
+        <div>
+          <dt class="epigrafe">{ficha.tecnologias}</dt>
+          <dd>
+            <ul class="etiquetas">
+              {datos.tecnologiasProyecto.map((tecnologia) => <li>{tecnologia}</li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+      <p class="privado">
+        {proyecto.privadoAntes}
+        <a href="#contacto" data-cursor={cursor.pedir} data-pluma>{proyecto.privadoEnlace}</a>{proyecto.privadoDespues}
+      </p>
+    </aside>
+
+    <article class="texto">
+      <p class="capitular" data-aparece data-entinta>{proyecto.presentacion}</p>
+
+      <h3 data-aparece>{proyecto.decisionesTitulo}</h3>
+      <ol class="decisiones">
+        {
+          proyecto.decisiones.map((decision, posicion) => (
+            <li data-aparece>
+              <span class="numero-romano" aria-hidden="true">
+                {numerosRomanos[posicion]}
+              </span>
+              <div>
+                <h4>{decision.titulo}</h4>
+                <p>{decision.texto}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <figure class="figura diagrama">
+        <div class="marco-svg"><Diagrama idioma={idioma} /></div>
+        <figcaption data-aparece><b>{proyecto.figura} 1</b> · {proyecto.diagrama.pie}</figcaption>
+      </figure>
+
+      {
+        capturas.map((captura) => (
+          <figure class="figura" data-revela-tinta>
+            <div class="marco" data-marco>
+              <Image
+                src={captura.imagen}
+                alt={captura.alt}
+                widths={[680, 1360, 2040]}
+                sizes="(max-width: 860px) calc(100vw - 32px), 680px"
+                loading="lazy"
+              />
+            </div>
+            <figcaption><b>{`${proyecto.figura} ${captura.numeroDeFigura}`}</b> · {captura.pie}</figcaption>
+          </figure>
+        ))
+      }
+    </article>
+  </div>
+</section>
+
+<style>
+  .proyecto-cabecera {
+    position: relative;
+    padding: 18vh 0 16vh;
+    background: var(--granate);
+    color: var(--crema);
+  }
+
+  .titulo-proyecto {
+    margin: 28px 0 40px;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3.2rem, 9vw, 9.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .titulo-proyecto em {
+    color: var(--rosa);
+    font-variation-settings: var(--serif-cursiva);
+  }
+
+  .entradilla {
+    max-width: 52ch;
+    font-size: 20px;
+    line-height: 1.55;
+    opacity: 0.9;
+  }
+
+  .proyecto-cuerpo {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 8vw;
+    padding: 12vh 0;
+  }
+
+  .ficha {
+    position: sticky;
+    top: 110px;
+    align-self: start;
+  }
+
+  .ficha dl {
+    display: grid;
+    gap: 26px;
+  }
+
+  .ficha dt {
+    margin-bottom: 6px;
+  }
+
+  .ficha dd {
+    font-size: 15px;
+  }
+
+  .ficha .nota {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .nota svg {
+    width: 150px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .nota-trazo {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 118px;
+    letter-spacing: -0.04em;
+    font-variation-settings: var(--serif-cursiva);
+    fill: var(--granate);
+    stroke: var(--granate);
+    stroke-width: 1.1;
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .nota-trazo {
+      fill: transparent;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition:
+        stroke-dashoffset 2.8s var(--pluma) 0.4s,
+        fill 1.2s var(--suave) 2.5s;
+    }
+
+    .nota:global(.visible) .nota-trazo {
+      stroke-dashoffset: 0;
+      fill: var(--granate);
+    }
+  }
+
+  .nota small {
+    font-size: 22px;
+    color: var(--tenue);
+    margin-bottom: 14px;
+  }
+
+  .privado {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--linea);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--tenue);
+  }
+
+  .privado a {
+    color: var(--granate);
+    border-bottom: 1px solid currentColor;
+  }
+
+  .texto {
+    max-width: 680px;
+  }
+
+  .capitular {
+    font-size: 21px;
+    line-height: 1.65;
+  }
+
+  .capitular::first-letter {
+    float: left;
+    margin: 0.08em 0.1em 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 5.4em;
+    line-height: 0.8;
+    color: var(--granate);
+    font-variation-settings: var(--serif-cursiva);
+  }
+
+  .texto h3 {
+    margin: 80px 0 28px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--granate);
+  }
+
+  .decisiones {
+    list-style: none;
+    border-top: 1px solid var(--linea);
+  }
+
+  .decisiones li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 20px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .numero-romano {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 30px;
+    line-height: 1;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--granate);
+  }
+
+  .decisiones h4 {
+    margin-bottom: 8px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .decisiones p {
+    color: var(--tenue);
+  }
+
+  .figura {
+    margin-top: 80px;
+  }
+
+  .marco-svg {
+    padding: 36px 28px;
+    border-radius: 6px;
+    border: 1px solid var(--linea);
+    background: rgb(255 255 255 / 0.4);
+  }
+
+  .marco {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid var(--linea);
+    background: var(--papel);
+    box-shadow: 0 24px 48px -28px rgb(37 27 24 / 0.35);
+  }
+
+  .marco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  figcaption {
+    margin-top: 14px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--tenue);
+  }
+
+  figcaption b {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--tinta);
+  }
+
+  @media (max-width: 860px) {
+    .proyecto-cabecera {
+      padding: 12vh 0;
+    }
+
+    .proyecto-cuerpo {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+
+    .ficha {
+      position: static;
+    }
+
+    .decisiones li {
+      grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+    .marco-svg {
+      padding: 20px 12px;
+    }
+  }
+</style>

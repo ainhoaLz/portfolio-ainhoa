@@ -1,0 +1,186 @@
+---
+import { contenidos, datos, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+  numero: string;
+}
+
+const { idioma, numero } = Astro.props;
+const { contacto, cursor } = contenidos[idioma];
+const anioActual = new Date().getFullYear();
+const linkedinSinProtocolo = datos.linkedin.replace('https://www.', '');
+---
+
+<section id="contacto" class="contacto" data-oscuro>
+  <div class="envoltura">
+    <h2 class="capitulo" data-aparece><span>{numero}</span> {contacto.capitulo}</h2>
+    <p class="frase">
+      <span class="linea" data-linea><span>{contacto.fraseLinea1}</span></span>
+      <span class="linea retardo-1" data-linea><span><em>{contacto.fraseLinea2}</em></span></span>
+    </p>
+
+    <dl class="canales" data-aparece>
+      <div class="canal">
+        <dt class="epigrafe">{contacto.email}</dt>
+        <dd>
+          <a href={`mailto:${datos.email}`} class="valor" data-cursor={cursor.hola} data-pluma>{datos.email}</a>
+          <button
+            type="button"
+            class="copiar"
+            data-copiar-email={datos.email}
+            data-texto-copiar={contacto.copiar}
+            data-texto-copiado={contacto.copiado}
+            data-magnetico
+          >
+            <span data-etiqueta-boton>{contacto.copiar}</span>
+          </button>
+          <span class="solo-lectores" role="status" data-aviso-copiado></span>
+        </dd>
+      </div>
+      <div class="canal">
+        <dt class="epigrafe">{contacto.linkedin}</dt>
+        <dd>
+          <a
+            href={datos.linkedin}
+            class="valor"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor={cursor.ver}
+            data-pluma
+          >
+            {linkedinSinProtocolo} <i aria-hidden="true">&nearr;</i>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <footer class="pie">
+      <span>{contacto.pie}</span>
+      <span>{anioActual}</span>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .contacto {
+    padding: 18vh 0 40px;
+    background: var(--granate);
+    color: var(--crema);
+  }
+
+  .frase {
+    margin: 40px 0 96px;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3.2rem, 9vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .frase em {
+    color: var(--rosa);
+    font-variation-settings: var(--serif-cursiva);
+    margin-left: 0.6em;
+  }
+
+  .canales {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid rgb(245 239 228 / 0.25);
+  }
+
+  .canal {
+    padding: 32px 32px 40px 0;
+  }
+
+  .canal + .canal {
+    padding-left: 32px;
+    border-left: 1px solid rgb(245 239 228 / 0.25);
+  }
+
+  dt {
+    margin-bottom: 14px;
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .valor {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.4vw, 32px);
+    letter-spacing: -0.01em;
+    font-variation-settings: var(--serif-titular);
+    border-bottom: 1px solid rgb(245 239 228 / 0.4);
+    overflow-wrap: anywhere;
+    transition: border-color 0.4s;
+  }
+
+  .valor:hover {
+    border-color: var(--crema);
+  }
+
+  .valor i {
+    font-style: normal;
+    font-size: 0.7em;
+  }
+
+  .copiar {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgb(245 239 228 / 0.5);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    transition: background 0.4s var(--suave), color 0.4s var(--suave);
+  }
+
+  .copiar:hover,
+  .copiar.hecho {
+    background: var(--crema);
+    color: var(--granate);
+  }
+
+  .contacto :focus-visible {
+    outline-color: var(--crema);
+  }
+
+  .pie {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14vh;
+    padding-top: 22px;
+    border-top: 1px solid rgb(245 239 228 / 0.25);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+
+  @media (max-width: 860px) {
+    .contacto {
+      padding-top: 12vh;
+    }
+
+    .frase em {
+      margin-left: 0;
+    }
+
+    .canales {
+      grid-template-columns: 1fr;
+    }
+
+    .canal,
+    .canal + .canal {
+      padding: 28px 0;
+      border-left: 0;
+    }
+
+    .canal + .canal {
+      border-top: 1px solid rgb(245 239 228 / 0.25);
+    }
+  }
+</style>

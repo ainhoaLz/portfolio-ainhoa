@@ -1,0 +1,150 @@
+---
+import { contenidos, datos, otroIdioma, rutas, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const { navegacion, cursor } = contenidos[idioma];
+const idiomaAlternativo = otroIdioma(idioma);
+const enlaces = [
+  { href: '#proyecto', texto: navegacion.proyecto },
+  { href: '#experiencia', texto: navegacion.experiencia },
+  { href: '#habilidades', texto: navegacion.habilidades },
+  { href: '#contacto', texto: navegacion.contacto },
+];
+const idiomasDisponibles: Idioma[] = ['es', 'en'];
+---
+
+<header class="cabecera" data-cabecera>
+  <div class="envoltura">
+    <a href={rutas[idioma]} class="monograma">{datos.monograma}</a>
+    <nav class="navegacion" aria-label={navegacion.etiqueta}>
+      {
+        enlaces.map((enlace) => (
+          <a href={enlace.href} data-cursor={cursor.ir} data-pluma>
+            {enlace.texto}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="idioma">
+      {
+        idiomasDisponibles.map((codigo, posicion) => (
+          <>
+            {posicion > 0 && (
+              <span class="barra" aria-hidden="true">
+                /
+              </span>
+            )}
+            {codigo === idioma ? (
+              <span class="actual" aria-current="true">
+                {codigo.toUpperCase()}
+              </span>
+            ) : (
+              <a
+                href={rutas[idiomaAlternativo]}
+                hreflang={idiomaAlternativo}
+                lang={idiomaAlternativo}
+                aria-label={navegacion.cambiarIdioma}
+                data-cambiar-idioma
+                data-cursor={cursor.ir}
+              >
+                {codigo.toUpperCase()}
+              </a>
+            )}
+          </>
+        ))
+      }
+    </div>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 30;
+    padding: 22px 0;
+    transition:
+      color 0.5s var(--suave),
+      background-color 0.5s var(--suave),
+      padding 0.5s var(--suave),
+      transform 0.7s var(--suave);
+  }
+
+  @media (scripting: enabled) {
+    .cabecera {
+      position: fixed;
+    }
+  }
+
+  .cabecera:global(.con-fondo) {
+    padding: 14px 0;
+    background: rgb(245 239 228 / 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .cabecera:global(.sobre-oscuro) {
+    color: var(--crema);
+  }
+
+  .cabecera:global(.con-fondo.sobre-oscuro) {
+    background: rgb(122 28 44 / 0.82);
+  }
+
+  .cabecera:global(.escondida) {
+    transform: translateY(-110%);
+  }
+
+  .cabecera:focus-within {
+    transform: none;
+  }
+
+  .envoltura {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .navegacion {
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .idioma {
+    display: flex;
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+
+  .idioma a {
+    opacity: 0.72;
+    transition: opacity 0.3s;
+  }
+
+  .barra {
+    opacity: 0.45;
+  }
+
+  .idioma a:hover,
+  .idioma a:focus-visible {
+    opacity: 1;
+  }
+
+  .cabecera:global(.sobre-oscuro) :focus-visible {
+    outline-color: var(--crema);
+  }
+
+  @media (max-width: 860px) {
+    .navegacion {
+      display: none;
+    }
+  }
+</style>

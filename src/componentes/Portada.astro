@@ -1,0 +1,440 @@
+---
+import { Image } from 'astro:assets';
+import foto from '@/imagenes/foto.jpg';
+import { contenidos, datos, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const { portada, cursor } = contenidos[idioma];
+---
+
+<section class="portada" data-portada>
+  <div class="portada-fija">
+    <canvas class="tinta" data-tinta aria-hidden="true"></canvas>
+    <div class="tinta-css" data-tinta-css aria-hidden="true" hidden></div>
+    <div class="portada-contenido" data-contenido>
+      <p class="sobretitulo"><span class="punto" aria-hidden="true"></span>{portada.disponibilidad}</p>
+      <h1 class="nombre" data-nombre-reactivo aria-label={`${datos.nombre} ${datos.apellido}`}>
+        <span class="linea" data-linea><span>{datos.nombre}</span></span>
+        <span class="linea retardo-1" data-linea><span><em>{datos.apellido}</em></span></span>
+      </h1>
+      <figure class="retrato" data-retrato>
+        <div class="arco" data-arco>
+          <Image
+            src={foto}
+            alt={portada.fotoAlt}
+            widths={[250, 472]}
+            sizes="(max-width: 860px) 140px, 250px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <svg class="sello" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <path id="sello-circulo" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path>
+          </defs>
+          <text><textPath href="#sello-circulo">{portada.sello}</textPath></text>
+        </svg>
+        <span class="sello-centro" aria-hidden="true">{datos.sello}</span>
+      </figure>
+      <div class="portada-pie">
+        <p class="titular">{portada.titular}</p>
+        <p class="resumen">{portada.resumen}</p>
+        <div class="acciones">
+          <a href="#proyecto" class="boton" data-cursor={cursor.ver} data-magnetico>
+            {portada.verProyecto} <i aria-hidden="true">&darr;</i>
+          </a>
+          <a href="#contacto" class="enlace" data-cursor={cursor.hola} data-magnetico data-pluma>{portada.contactar}</a>
+        </div>
+      </div>
+    </div>
+    <div class="frase" data-frase aria-hidden="true">
+      <p>
+        {portada.fraseLinea1}<br /><em>{portada.fraseLinea2}</em>
+        <small>{portada.fraseDetalle}</small>
+      </p>
+    </div>
+    <div class="indicador" data-indicador aria-hidden="true">{portada.desliza}</div>
+  </div>
+</section>
+
+<style>
+  .portada-fija {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  :global(.con-tinta) .portada {
+    height: 270vh;
+  }
+
+  :global(.con-tinta) .portada-fija {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .tinta,
+  .tinta-css {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .tinta-css {
+    background: var(--granate);
+    clip-path: circle(calc(var(--expansion, 0) * 160%) at var(--centro-x, 80%) var(--centro-y, 50%));
+  }
+
+  .portada-contenido {
+    position: relative;
+    z-index: 1;
+    min-height: inherit;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'sobre sobre'
+      'nombre retrato'
+      'pie retrato';
+    gap: 0 6vw;
+    padding: 110px max(var(--margen), calc((100% - var(--ancho)) / 2)) 56px;
+    will-change: opacity, transform;
+  }
+
+  .sobretitulo {
+    grid-area: sobre;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--tenue);
+    letter-spacing: 0.02em;
+  }
+
+  .punto {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--granate);
+  }
+
+  .punto::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid var(--granate);
+    opacity: 0;
+  }
+
+  .nombre {
+    grid-area: nombre;
+    align-self: end;
+    font-family: var(--serif);
+    font-weight: 340;
+    font-size: clamp(5.2rem, 15vw, 15rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .nombre em {
+    color: var(--granate);
+    font-weight: 300;
+    font-variation-settings: var(--serif-cursiva);
+    margin-left: 0.42em;
+  }
+
+  .retrato {
+    grid-area: retrato;
+    align-self: center;
+    position: relative;
+    width: clamp(180px, 19vw, 250px);
+    will-change: transform;
+  }
+
+  .arco {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 999px 999px 6px 6px;
+    background: var(--papel);
+    box-shadow: 0 30px 60px -30px rgb(77 15 26 / 0.45);
+  }
+
+  .arco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: saturate(0.9) sepia(0.08);
+  }
+
+  .sello,
+  .sello-centro {
+    position: absolute;
+    width: 132px;
+    height: 132px;
+    left: -66px;
+    bottom: -34px;
+    color: var(--granate);
+  }
+
+  .sello text {
+    font-family: var(--sans);
+    font-size: 15.5px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    fill: currentColor;
+  }
+
+  .sello-centro {
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 30px;
+    font-variation-settings: var(--serif-cursiva);
+  }
+
+  .portada-pie {
+    grid-area: pie;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 36px;
+    align-items: end;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .titular {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+    font-variation-settings: var(--serif-cursiva);
+    white-space: nowrap;
+  }
+
+  .resumen {
+    max-width: 38ch;
+    color: var(--tenue);
+    font-size: 16px;
+  }
+
+  .acciones {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .boton:hover i {
+    transform: translateY(3px);
+  }
+
+  .enlace {
+    display: inline-block;
+    font-size: 15px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    white-space: nowrap;
+  }
+
+  .frase {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: none;
+    place-items: center;
+    padding: 0 var(--margen);
+    text-align: center;
+    color: var(--crema);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  :global(.con-tinta) .frase {
+    display: grid;
+  }
+
+  .frase p {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3rem, 8vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 80;
+    transform: translateY(var(--subida, 40px));
+  }
+
+  .frase em {
+    color: var(--rosa);
+    font-variation-settings: var(--serif-cursiva);
+  }
+
+  .frase small {
+    display: block;
+    margin-top: 28px;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .indicador {
+    position: absolute;
+    z-index: 3;
+    right: max(var(--margen), calc((100% - var(--ancho)) / 2));
+    bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--tenue);
+  }
+
+  .indicador::after {
+    content: '';
+    width: 1px;
+    height: 38px;
+    background: linear-gradient(var(--tenue), transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .punto::after {
+      animation: latido 2.4s var(--suave) infinite;
+    }
+
+    .sello {
+      animation: girar 28s linear infinite;
+    }
+
+    .indicador::after {
+      animation: caer 2s var(--suave) infinite;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .arco img {
+      transform: scale(1.12);
+      transition: transform 2.2s var(--suave);
+    }
+
+    :global(.cargado) .arco img {
+      transform: none;
+    }
+  }
+
+  @keyframes latido {
+    from {
+      transform: scale(0.4);
+      opacity: 1;
+    }
+
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes caer {
+    from {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+
+    51% {
+      transform-origin: bottom;
+    }
+
+    to {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .portada-pie {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .titular {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .portada-contenido {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-template-areas: 'sobre' 'retrato' 'nombre' 'pie';
+      align-content: start;
+      gap: 22px;
+      padding-top: 88px;
+      padding-bottom: 40px;
+    }
+
+    .retrato {
+      width: 140px;
+      justify-self: end;
+    }
+
+    .sello,
+    .sello-centro {
+      width: 92px;
+      height: 92px;
+      left: -46px;
+      bottom: -18px;
+    }
+
+    .nombre {
+      font-size: clamp(4.4rem, 22vw, 7rem);
+    }
+
+    .portada-pie {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 0;
+      padding-top: 18px;
+    }
+
+    .titular {
+      font-size: 21px;
+    }
+
+    .acciones {
+      flex-wrap: wrap;
+    }
+
+    .indicador {
+      display: none;
+    }
+  }
+</style>

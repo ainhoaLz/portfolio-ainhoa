@@ -1,0 +1,36 @@
+---
+import Base from '@/layouts/Base.astro';
+import Cabecera from '@/componentes/Cabecera.astro';
+import Cursor from '@/componentes/Cursor.astro';
+import Portada from '@/componentes/Portada.astro';
+import Proyecto from '@/componentes/Proyecto.astro';
+import Experiencia from '@/componentes/Experiencia.astro';
+import Habilidades from '@/componentes/Habilidades.astro';
+import Formacion from '@/componentes/Formacion.astro';
+import Contacto from '@/componentes/Contacto.astro';
+import type { Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const numero = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base idioma={idioma}>
+  <Cabecera idioma={idioma} />
+  <main id="contenido" tabindex="-1">
+    <Portada idioma={idioma} />
+    <Proyecto idioma={idioma} numero={numero(1)} />
+    <Experiencia idioma={idioma} numero={numero(2)} />
+    <Habilidades idioma={idioma} numero={numero(3)} />
+    <Formacion idioma={idioma} numero={numero(4)} />
+    <Contacto idioma={idioma} numero={numero(5)} />
+  </main>
+  <Cursor />
+</Base>
+
+<script>
+  import '@/scripts/inicio';
+</script>

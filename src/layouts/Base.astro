@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/hanken-grotesk';
+import '@/estilos/global.css';
+import { contenidos, otroIdioma, rutas, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+  titulo?: string;
+  indexable?: boolean;
+}
+
+const { idioma, titulo, indexable = true } = Astro.props;
+const { meta, navegacion } = contenidos[idioma];
+const tituloDePagina = titulo ?? meta.titulo;
+const idiomaAlternativo = otroIdioma(idioma);
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloDePagina}</title>
+    <meta name="description" content={meta.descripcion} />
+    <meta property="og:title" content={tituloDePagina} />
+    <meta property="og:description" content={meta.descripcion} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f5efe4" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      indexable ? (
+        <>
+          <link rel="alternate" hreflang={idioma} href={rutas[idioma]} />
+          <link rel="alternate" hreflang={idiomaAlternativo} href={rutas[idiomaAlternativo]} />
+          <link rel="alternate" hreflang="x-default" href={rutas.es} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+  </head>
+  <body>
+    <a class="saltar-al-contenido" href="#contenido">{navegacion.saltarAlContenido}</a>
+    <div class="grano" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

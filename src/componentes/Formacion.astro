@@ -1,0 +1,136 @@
+---
+import { contenidos, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+  numero: string;
+}
+
+const { idioma, numero } = Astro.props;
+const { formacion } = contenidos[idioma];
+const { estudios } = formacion;
+const clasesDeRetardo = ['', 'retardo-1', 'retardo-2'];
+---
+
+<section id="formacion" class="seccion">
+  <div class="envoltura">
+    <h2 class="capitulo" data-aparece><span>{numero}</span> {formacion.capitulo}</h2>
+
+    <article class="fila estudios" data-aparece>
+      <p class="fechas">{estudios.fechas}</p>
+      <div>
+        <h3>{estudios.titulo}</h3>
+        <p class="centro">{estudios.centro}</p>
+        <p class="detalle">{estudios.detalle}</p>
+      </div>
+    </article>
+
+    <div class="fila idiomas">
+      <h3 class="idiomas-titulo epigrafe">{formacion.idiomasTitulo}</h3>
+      <ul>
+        {
+          formacion.idiomas.map((idiomaHablado, posicion) => (
+            <li class={clasesDeRetardo[posicion]} data-aparece>
+              <span class="nivel">{idiomaHablado.nivel}</span>
+              <span class="nombre">{idiomaHablado.idioma}</span>
+              <span class="certificado">{idiomaHablado.certificado}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .estudios h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .centro {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  .detalle {
+    margin-top: 4px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--granate);
+  }
+
+  .idiomas {
+    margin-top: 96px;
+  }
+
+  .idiomas-titulo {
+    font-weight: 500;
+    padding-top: 0.6em;
+  }
+
+  .idiomas ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--linea);
+  }
+
+  .idiomas li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 28px 24px 0 0;
+  }
+
+  .idiomas li + li {
+    padding-left: 24px;
+    border-left: 1px solid var(--linea);
+  }
+
+  .nivel {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(40px, 4.6vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variation-settings: var(--serif-cursiva);
+    color: var(--granate);
+  }
+
+  .nombre {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .certificado {
+    font-size: 14px;
+    color: var(--tenue);
+  }
+
+  @media (max-width: 860px) {
+    .idiomas {
+      margin-top: 72px;
+    }
+
+    .idiomas ul {
+      grid-template-columns: 1fr;
+    }
+
+    .idiomas li,
+    .idiomas li + li {
+      padding: 24px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--linea);
+    }
+  }
+</style>

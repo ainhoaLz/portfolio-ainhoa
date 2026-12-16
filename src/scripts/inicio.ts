@@ -1,0 +1,27 @@
+import { iniciarApariciones } from './aparecer';
+import { iniciarCabecera } from './cabecera';
+import { iniciarCopiarEmail } from './copiar-email';
+import { iniciarCursor } from './cursor';
+import { iniciarEntintado } from './entintar';
+import { iniciarInercia } from './inercia';
+import { iniciarMagneticos } from './magnetico';
+import { iniciarNombreReactivo } from './nombre-reactivo';
+import { iniciarPluma } from './pluma';
+import { iniciarRastro } from './rastro';
+import { iniciarRevelarTinta } from './revelar-tinta';
+import { iniciarSelectorIdioma } from './selector-idioma';
+import { iniciarTintaPortada } from './tinta-portada';
+
+iniciarPluma();
+iniciarNombreReactivo();
+iniciarEntintado();
+iniciarApariciones();
+iniciarTintaPortada();
+iniciarRevelarTinta();
+iniciarCabecera();
+iniciarInercia();
+iniciarMagneticos();
+iniciarCursor();
+iniciarRastro();
+iniciarSelectorIdioma();
+iniciarCopiarEmail();

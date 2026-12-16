@@ -1,0 +1,130 @@
+---
+import { contenidos, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const diagrama = contenidos[idioma].proyecto.diagrama;
+const modulosPorLinea = 2;
+const lineasDeModulos: string[] = [];
+for (let inicio = 0; inicio < diagrama.modulos.length; inicio += modulosPorLinea) {
+  lineasDeModulos.push(diagrama.modulos.slice(inicio, inicio + modulosPorLinea).join(' · '));
+}
+const empresas = [
+  { letra: 'A', centroX: 520 },
+  { letra: 'B', centroX: 630 },
+  { letra: 'C', centroX: 740 },
+];
+---
+
+<svg viewBox="0 0 800 380" role="img" aria-label={diagrama.alt} data-dibuja>
+  <rect class="trazo" x="10" y="20" width="400" height="340" rx="30"></rect>
+  <rect class="trazo" x="60" y="92" width="300" height="236" rx="24"></rect>
+  <rect class="relleno" x="110" y="166" width="200" height="132" rx="18"></rect>
+  <rect class="trazo granate" x="110" y="166" width="200" height="132" rx="18"></rect>
+  <text class="rotulo" x="36" y="56">{diagrama.infraestructura}</text>
+  <text class="detalle" x="36" y="76">{diagrama.infraestructuraDetalle}</text>
+  <text class="rotulo" x="86" y="126">{diagrama.aplicacion}</text>
+  <text class="detalle" x="86" y="146">{diagrama.aplicacionDetalle}</text>
+  <text class="rotulo granate" x="210" y="226" text-anchor="middle">{diagrama.dominio}</text>
+  {
+    lineasDeModulos.map((linea, posicion) => (
+      <text class="detalle" x="210" y={250 + posicion * 18} text-anchor="middle">
+        {linea}
+      </text>
+    ))
+  }
+
+  <ellipse class="trazo granate" cx="630" cy="54" rx="70" ry="14"></ellipse>
+  <path class="trazo granate" d="M560 54 v52 a70 14 0 0 0 140 0 v-52"></path>
+  <text class="rotulo granate" x="630" y="96" text-anchor="middle">{diagrama.central}</text>
+  <path class="trazo" d="M630 124 V180 M520 180 H740 M520 180 V232 M630 180 V232 M740 180 V232"></path>
+  {
+    empresas.map((empresa) => (
+      <>
+        <ellipse class="trazo" cx={empresa.centroX} cy="246" rx="46" ry="11"></ellipse>
+        <path class="trazo" d={`M${empresa.centroX - 46} 246 v54 a46 11 0 0 0 92 0 v-54`}></path>
+        <text class="detalle" x={empresa.centroX} y="290" text-anchor="middle">
+          {`${diagrama.empresa} ${empresa.letra}`}
+        </text>
+      </>
+    ))
+  }
+  <text class="detalle" x="630" y="350" text-anchor="middle">{diagrama.aislamiento}</text>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .trazo {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1.2;
+  }
+
+  .trazo.granate {
+    stroke: var(--granate);
+  }
+
+  .relleno {
+    fill: var(--granate);
+    opacity: 0.09;
+  }
+
+  .rotulo {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 21px;
+    font-variation-settings: var(--serif-cursiva);
+    fill: var(--tinta);
+  }
+
+  .rotulo.granate {
+    fill: var(--granate);
+  }
+
+  .detalle {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    fill: var(--tenue);
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .trazo {
+      stroke-dasharray: var(--longitud, 2000);
+      stroke-dashoffset: var(--longitud, 2000);
+      transition: stroke-dashoffset 2.4s var(--suave);
+    }
+
+    .relleno,
+    .rotulo,
+    .detalle {
+      opacity: 0;
+      transition: opacity 1s var(--suave) 1s;
+    }
+
+    .relleno {
+      transition: opacity 1.4s var(--suave) 0.9s;
+    }
+
+    svg:global(.visible) .trazo {
+      stroke-dashoffset: 0;
+    }
+
+    svg:global(.visible) .rotulo,
+    svg:global(.visible) .detalle {
+      opacity: 1;
+    }
+
+    svg:global(.visible) .relleno {
+      opacity: 0.09;
+    }
+  }
+</style>
