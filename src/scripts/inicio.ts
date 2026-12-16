@@ -1,3 +1,4 @@
+import { iniciarAmpliarCapturas } from './ampliar-capturas';
 import { iniciarApariciones } from './aparecer';
 import { iniciarCabecera } from './cabecera';
 import { iniciarCopiarEmail } from './copiar-email';
@@ -25,3 +26,4 @@ iniciarCursor();
 iniciarRastro();
 iniciarSelectorIdioma();
 iniciarCopiarEmail();
+iniciarAmpliarCapturas();

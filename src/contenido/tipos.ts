@@ -54,6 +54,7 @@ export interface Contenido {
     ir: string;
     hola: string;
     pedir: string;
+    ampliar: string;
   };
   portada: {
     disponibilidad: string;
@@ -103,6 +104,8 @@ export interface Contenido {
     };
     capturas: Captura[];
     figura: string;
+    ampliar: string;
+    cerrar: string;
   };
   experiencia: {
     capitulo: string;

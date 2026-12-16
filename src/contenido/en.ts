@@ -27,6 +27,7 @@ export const en: Contenido = {
     ir: 'go',
     hola: 'hello',
     pedir: 'ask',
+    ampliar: 'zoom',
   },
   portada: {
     disponibilidad: 'Open to work · Pamplona or remote',
@@ -104,6 +105,8 @@ export const en: Contenido = {
       },
     ],
     figura: 'Fig.',
+    ampliar: 'Enlarge',
+    cerrar: 'Close',
   },
   experiencia: {
     capitulo: 'Experience',

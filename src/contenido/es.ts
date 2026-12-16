@@ -27,6 +27,7 @@ export const es: Contenido = {
     ir: 'ir',
     hola: 'hola',
     pedir: 'pedir',
+    ampliar: 'ampliar',
   },
   portada: {
     disponibilidad: 'Disponible para incorporarme · Pamplona o remoto',
@@ -104,6 +105,8 @@ export const es: Contenido = {
       },
     ],
     figura: 'Fig.',
+    ampliar: 'Ampliar',
+    cerrar: 'Cerrar',
   },
   experiencia: {
     capitulo: 'Experiencia',

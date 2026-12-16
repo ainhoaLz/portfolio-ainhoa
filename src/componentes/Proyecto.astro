@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import CapturaAmpliable from '@/componentes/CapturaAmpliable.astro';
 import Diagrama from '@/componentes/Diagrama.astro';
 import { contenidos, datos, type Idioma } from '@/contenido';
 import cargasEs from '@/imagenes/capturas/cargas-es.png';
@@ -16,10 +16,13 @@ const { idioma, numero } = Astro.props;
 const { proyecto, cursor } = contenidos[idioma];
 const { ficha } = proyecto;
 const numerosRomanos = ['i.', 'ii.', 'iii.', 'iv.', 'v.'];
-const imagenesDeCapturas = idioma === 'es' ? [cargasEs, planificacionEs] : [cargasEn, planificacionEn];
+const imagenesDeCapturas = [
+  { recorte: 'cargas', imagen: idioma === 'es' ? cargasEs : cargasEn },
+  { recorte: 'planificacion', imagen: idioma === 'es' ? planificacionEs : planificacionEn },
+] as const;
 const capturas = proyecto.capturas.flatMap((captura, posicion) => {
-  const imagen = imagenesDeCapturas[posicion];
-  return imagen ? [{ ...captura, imagen, numeroDeFigura: posicion + 2 }] : [];
+  const imagenDeCaptura = imagenesDeCapturas[posicion];
+  return imagenDeCaptura ? [{ ...captura, ...imagenDeCaptura, numeroDeFigura: posicion + 2 }] : [];
 });
 ---
 
@@ -107,18 +110,17 @@ const capturas = proyecto.capturas.flatMap((captura, posicion) => {
 
       {
         capturas.map((captura) => (
-          <figure class="figura" data-revela-tinta>
-            <div class="marco" data-marco>
-              <Image
-                src={captura.imagen}
-                alt={captura.alt}
-                widths={[680, 1360, 2040]}
-                sizes="(max-width: 860px) calc(100vw - 32px), 680px"
-                loading="lazy"
-              />
-            </div>
-            <figcaption><b>{`${proyecto.figura} ${captura.numeroDeFigura}`}</b> · {captura.pie}</figcaption>
-          </figure>
+          <CapturaAmpliable
+            id={captura.recorte}
+            imagen={captura.imagen}
+            alt={captura.alt}
+            pie={captura.pie}
+            etiquetaFigura={`${proyecto.figura} ${captura.numeroDeFigura}`}
+            recorte={captura.recorte}
+            textoAmpliar={proyecto.ampliar}
+            textoCerrar={proyecto.cerrar}
+            palabraCursor={cursor.ampliar}
+          />
         ))
       }
     </article>
@@ -319,23 +321,6 @@ const capturas = proyecto.capturas.flatMap((captura, posicion) => {
     border-radius: 6px;
     border: 1px solid var(--linea);
     background: rgb(255 255 255 / 0.4);
-  }
-
-  .marco {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 6px;
-    border: 1px solid var(--linea);
-    background: var(--papel);
-    box-shadow: 0 24px 48px -28px rgb(37 27 24 / 0.35);
-  }
-
-  .marco img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top left;
   }
 
   figcaption {
