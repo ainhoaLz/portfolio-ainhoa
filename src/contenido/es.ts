@@ -14,6 +14,8 @@ export const es: Contenido = {
     contacto: 'Contacto',
     cambiarIdioma: 'Ver en inglés',
     saltarAlContenido: 'Saltar al contenido',
+    menu: 'Menú',
+    cerrarMenu: 'Cerrar',
   },
   noEncontrada: {
     titulo: 'Página no encontrada · Ainhoa Lara',

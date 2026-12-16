@@ -14,6 +14,8 @@ export const en: Contenido = {
     contacto: 'Contact',
     cambiarIdioma: 'Ver en español',
     saltarAlContenido: 'Skip to content',
+    menu: 'Menu',
+    cerrarMenu: 'Close',
   },
   noEncontrada: {
     titulo: 'Page not found · Ainhoa Lara',

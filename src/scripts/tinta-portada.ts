@@ -161,12 +161,19 @@ export const iniciarTintaPortada = (): void => {
   };
 
   let temporizadorRedimension = 0;
+  let anchoMedido = innerWidth;
   addEventListener('resize', () => {
+    if (innerWidth === anchoMedido) return;
+    anchoMedido = innerWidth;
     clearTimeout(temporizadorRedimension);
     temporizadorRedimension = window.setTimeout(elegirModo, 150);
   });
   elegirModo();
-  document.fonts.ready.then(elegirModo).catch(() => undefined);
+  document.fonts.ready
+    .then(() => {
+      if (scrollY === 0) elegirModo();
+    })
+    .catch(() => undefined);
 
   let portadaVisible = true;
   new IntersectionObserver(([entrada]) => {
@@ -189,7 +196,8 @@ export const iniciarTintaPortada = (): void => {
   };
 
   const animarPortadaLibre = (): void => {
-    contenido.style.opacity = '';
+    const salidaContenido = limitar((progreso - 0.12) / 0.4);
+    contenido.style.opacity = String(1 - salidaContenido);
     contenido.style.transform = '';
     frase.style.opacity = '0';
     retrato.style.transform = `translate(${estado.ratonX * -14}px, ${estado.ratonY * -10}px)`;

@@ -1,0 +1,63 @@
+---
+import { contenidos, otroIdioma, rutas, type Idioma } from '@/contenido';
+
+interface Props {
+  idioma: Idioma;
+  class?: string;
+}
+
+const { idioma, class: clase, ...resto } = Astro.props;
+const { navegacion, cursor } = contenidos[idioma];
+const idiomaAlternativo = otroIdioma(idioma);
+const idiomasDisponibles: Idioma[] = ['es', 'en'];
+---
+
+<div class:list={['idioma', clase]} {...resto}>
+  {
+    idiomasDisponibles.map((codigo, posicion) => (
+      <>
+        {posicion > 0 && (
+          <span class="barra" aria-hidden="true">
+            /
+          </span>
+        )}
+        {codigo === idioma ? (
+          <span aria-current="true">{codigo.toUpperCase()}</span>
+        ) : (
+          <a
+            href={rutas[idiomaAlternativo]}
+            hreflang={idiomaAlternativo}
+            lang={idiomaAlternativo}
+            aria-label={navegacion.cambiarIdioma}
+            data-cambiar-idioma
+            data-cursor={cursor.ir}
+          >
+            {codigo.toUpperCase()}
+          </a>
+        )}
+      </>
+    ))
+  }
+</div>
+
+<style>
+  .idioma {
+    display: flex;
+    gap: 6px;
+    letter-spacing: 0.08em;
+  }
+
+  .idioma a {
+    opacity: 0.72;
+    transition: opacity 0.3s;
+  }
+
+  .barra {
+    opacity: 0.45;
+  }
+
+  .idioma a:hover,
+  .idioma a:focus-visible {
+    opacity: 1;
+  }
+</style>

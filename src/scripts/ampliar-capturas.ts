@@ -1,10 +1,4 @@
-import { pausarInercia } from './inercia';
-
-const bloquearDesplazamiento = (bloquear: boolean): void => {
-  document.documentElement.style.overflow = bloquear ? 'hidden' : '';
-  document.body.classList.toggle('ampliando', bloquear);
-  pausarInercia(bloquear);
-};
+import { abrirVentana, prepararCierre } from './ventanas';
 
 export const iniciarAmpliarCapturas = (): void => {
   document.querySelectorAll<HTMLButtonElement>('[data-ampliar]').forEach((boton) => {
@@ -20,13 +14,9 @@ export const iniciarAmpliarCapturas = (): void => {
 
     boton.addEventListener('click', () => {
       precargar();
-      ampliacion.showModal();
-      bloquearDesplazamiento(true);
+      abrirVentana(ampliacion);
     });
-    ampliacion.addEventListener('close', () => bloquearDesplazamiento(false));
-    ampliacion.addEventListener('click', (evento) => {
-      if (evento.target === ampliacion) ampliacion.close();
-    });
+    prepararCierre(ampliacion);
     ampliacion.querySelector('[data-cerrar]')?.addEventListener('click', () => ampliacion.close());
   });
 };

@@ -1,5 +1,6 @@
 ---
-import { contenidos, datos, otroIdioma, rutas, type Idioma } from '@/contenido';
+import SelectorIdioma from '@/componentes/SelectorIdioma.astro';
+import { contenidos, datos, rutas, type Idioma } from '@/contenido';
 
 interface Props {
   idioma: Idioma;
@@ -7,14 +8,13 @@ interface Props {
 
 const { idioma } = Astro.props;
 const { navegacion, cursor } = contenidos[idioma];
-const idiomaAlternativo = otroIdioma(idioma);
 const enlaces = [
   { href: '#proyecto', texto: navegacion.proyecto },
   { href: '#experiencia', texto: navegacion.experiencia },
   { href: '#habilidades', texto: navegacion.habilidades },
   { href: '#contacto', texto: navegacion.contacto },
 ];
-const idiomasDisponibles: Idioma[] = ['es', 'en'];
+const idDelMenu = 'menu-movil';
 ---
 
 <header class="cabecera" data-cabecera>
@@ -29,37 +29,42 @@ const idiomasDisponibles: Idioma[] = ['es', 'en'];
         ))
       }
     </nav>
-    <div class="idioma">
-      {
-        idiomasDisponibles.map((codigo, posicion) => (
-          <>
-            {posicion > 0 && (
-              <span class="barra" aria-hidden="true">
-                /
-              </span>
-            )}
-            {codigo === idioma ? (
-              <span class="actual" aria-current="true">
-                {codigo.toUpperCase()}
-              </span>
-            ) : (
-              <a
-                href={rutas[idiomaAlternativo]}
-                hreflang={idiomaAlternativo}
-                lang={idiomaAlternativo}
-                aria-label={navegacion.cambiarIdioma}
-                data-cambiar-idioma
-                data-cursor={cursor.ir}
-              >
-                {codigo.toUpperCase()}
-              </a>
-            )}
-          </>
-        ))
-      }
+    <div class="acciones">
+      <SelectorIdioma idioma={idioma} class="idioma-cabecera" />
+      <button
+        type="button"
+        class="abrir-menu"
+        data-abrir-menu={idDelMenu}
+        aria-haspopup="dialog"
+        aria-controls={idDelMenu}
+        aria-expanded="false"
+      >
+        {navegacion.menu}
+      </button>
     </div>
   </div>
 </header>
+
+<dialog id={idDelMenu} class="menu-movil" aria-label={navegacion.etiqueta}>
+  <div class="menu-contenido">
+    <div class="menu-superior">
+      <span class="monograma" aria-hidden="true">{datos.monograma}</span>
+      <button type="button" class="cerrar-menu" data-cerrar-menu>
+        {navegacion.cerrarMenu} <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <nav class="menu-enlaces" aria-label={navegacion.etiqueta}>
+      {
+        enlaces.map((enlace) => (
+          <a href={enlace.href} data-enlace-menu>
+            {enlace.texto}
+          </a>
+        ))
+      }
+    </nav>
+    <SelectorIdioma idioma={idioma} class="idioma-menu" />
+  </div>
+</dialog>
 
 <style>
   .cabecera {
@@ -117,34 +122,149 @@ const idiomasDisponibles: Idioma[] = ['es', 'en'];
     letter-spacing: 0.02em;
   }
 
-  .idioma {
+  .acciones {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .idioma-cabecera {
     font-size: 13px;
-    letter-spacing: 0.08em;
   }
 
-  .idioma a {
-    opacity: 0.72;
-    transition: opacity 0.3s;
-  }
-
-  .barra {
-    opacity: 0.45;
-  }
-
-  .idioma a:hover,
-  .idioma a:focus-visible {
-    opacity: 1;
+  .abrir-menu {
+    display: none;
+    padding: 7px 16px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
   }
 
   .cabecera:global(.sobre-oscuro) :focus-visible {
     outline-color: var(--crema);
   }
 
+  .menu-movil {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--granate);
+    color: var(--crema);
+  }
+
+  .menu-movil :focus-visible {
+    outline-color: var(--crema);
+  }
+
+  .menu-contenido {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 22px var(--margen) 40px;
+  }
+
+  .menu-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cerrar-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    border: 1px solid rgb(245 239 228 / 0.5);
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  .cerrar-menu span {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .menu-enlaces {
+    display: flex;
+    flex-direction: column;
+    margin: auto 0;
+    padding: 40px 0;
+  }
+
+  .menu-enlaces a {
+    padding: 14px 0;
+    border-bottom: 1px solid rgb(245 239 228 / 0.2);
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 12vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variation-settings: var(--serif-titular);
+  }
+
+  .menu-enlaces a:first-child {
+    border-top: 1px solid rgb(245 239 228 / 0.2);
+  }
+
+  .idioma-menu {
+    font-size: 15px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-movil[open] {
+      animation: desplegar 0.5s var(--suave);
+    }
+
+    .menu-movil[open] .menu-enlaces a {
+      animation: subir 0.7s var(--suave) both;
+    }
+
+    .menu-movil[open] .menu-enlaces a:nth-child(2) {
+      animation-delay: 0.06s;
+    }
+
+    .menu-movil[open] .menu-enlaces a:nth-child(3) {
+      animation-delay: 0.12s;
+    }
+
+    .menu-movil[open] .menu-enlaces a:nth-child(4) {
+      animation-delay: 0.18s;
+    }
+  }
+
+  @keyframes desplegar {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes subir {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+
   @media (max-width: 860px) {
     .navegacion {
       display: none;
+    }
+
+    .acciones {
+      gap: 14px;
+    }
+
+    .abrir-menu {
+      display: inline-flex;
     }
   }
 </style>

@@ -41,6 +41,8 @@ export interface Contenido {
     contacto: string;
     cambiarIdioma: string;
     saltarAlContenido: string;
+    menu: string;
+    cerrarMenu: string;
   };
   noEncontrada: {
     titulo: string;
